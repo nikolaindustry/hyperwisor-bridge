@@ -1,0 +1,19 @@
+{
+  "name": "hyperwisor-bridge",
+  "version": "0.1.0",
+  "description": "Connects MQTT devices to Hyperwisor. Runs on the manufacturer's own server, signs in with a Hyperwisor API key that has bridge:connect, and only ever dials out.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": { "hw-bridge": "bin/hw-bridge.js" },
+  "main": "src/bridge.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bin/hw-bridge.js start",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "dependencies": {
+    "aedes": "0.51.3",
+    "mqtt": "5.17.0",
+    "ws": "8.23.1"
+  }
+}

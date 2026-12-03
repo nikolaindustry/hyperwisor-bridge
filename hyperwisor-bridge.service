@@ -1,0 +1,22 @@
+# systemd unit. Copy to /etc/systemd/system/, put the settings in
+# /etc/hyperwisor-bridge.env (readable only by root), then:
+#   systemctl enable --now hyperwisor-bridge
+[Unit]
+Description=Hyperwisor Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=hwbridge
+WorkingDirectory=/opt/hyperwisor-bridge
+EnvironmentFile=/etc/hyperwisor-bridge.env
+Environment=HW_DATA_DIR=/var/lib/hyperwisor-bridge
+ExecStart=/usr/bin/node bin/hw-bridge.js start
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/hyperwisor-bridge
+
+[Install]
+WantedBy=multi-user.target
